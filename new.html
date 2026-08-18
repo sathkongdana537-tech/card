@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEALLA</title>
+<link rel="icon" type="image/x-icon" href="pf/no game png-01.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS (light theme) ============ */
+:root{
+    --bg:#faf9fc;
+    --elevated:#ffffff;
+    --surface:#f3f3f9;
+    --surface-2:#eaeaf4;
+    --border:#e4e4f0;
+    --text:#15161f;
+    --text-dim:#5c5f74;
+    --text-faint:#9395a8;
+
+    --gold:#e8a921;
+    --fire:#ff6b4a;
+    --water:#2f9fe0;
+    --grass:#3fae5c;
+    --electric:#e0a800;
+    --psychic:#a24fe0;
+    --dragon:#6b4de0;
+    --dark:#4a4e69;
+    --fairy:#e85fb0;
+    --steel:#5f7896;
+    --ice:#3fa9c9;
+    --ground:#a97a42;
+
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+
+    --shadow-soft:0 20px 45px rgba(30,20,60,.12);
+    --shadow-card:0 2px 10px rgba(30,20,60,.06);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+    background: var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Bungee',cursive;letter-spacing:.5px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;}
+img{max-width:100%;display:block;}
+::selection{background:var(--water);color:#fff;}
+
+.wrap{width:88%;max-width:1240px;margin:0 auto;}
+.eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--psychic);margin-bottom:14px;
+}
+.eyebrow::before{content:"◆";color:var(--gold);}
+
+/* ============ NAVBAR ============ */
+.navbar{
+    position:sticky;top:0;z-index:1000;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 5%;
+}
+.logo{
+    font-family:'Bungee',cursive;
+    font-size:22px;
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;
+    color:var(--text);
+}
+.logo .mark{
+    width:34px;height:34px;border-radius:8px;
+    background: whitesmoke;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+    color:#fff;
+}
+.logo span{color:var(--gold);}
+
+.menu{display:flex;gap:6px;}
+.menu a{
+    text-decoration:none;color:var(--text-dim);font-weight:600;font-size:14px;
+    padding:10px 16px;border-radius:999px;transition:.25s;
+}
+.menu a:hover{background:var(--surface);color:var(--text);}
+
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.cart-btn{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;transition:.25s;
+}
+.cart-btn:hover{border-color:var(--water);transform:translateY(-2px);}
+.cart-count{
+    position:absolute;top:-6px;right:-6px;
+    background:var(--gold);color:#1a1300;
+    font-size:11px;font-weight:800;
+    min-width:18px;height:18px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;
+    padding:0 3px;
+    font-family:'JetBrains Mono',monospace;
+}
+.login-btn,.logout-btn{
+    background:var(--dragon);
+    color:#fff;font-weight:800;font-size:13px;
+    padding:10px 18px;border-radius:999px;
+    transition:.25s;
+}
+.login-btn:hover{transform:translateY(-2px);background:var(--psychic);}
+.account-chip{
+    display:flex;align-items:center;gap:6px;
+    background:var(--surface);border:1px solid var(--border);
+    padding:6px 8px 6px 6px;border-radius:999px;font-size:13px;font-weight:600;
+}
+.chip-profile-btn{
+    display:flex;align-items:center;gap:8px;background:none;color:inherit;
+    font:inherit;font-weight:600;padding:0 6px 0 2px;border-radius:999px;transition:.2s;
+}
+.chip-profile-btn:hover{opacity:.75;}
+.account-chip .avatar{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--dragon);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;
+}
+.logout-btn{background:var(--surface-2);color:var(--text);padding:8px 14px;font-size:12px;}
+.hamburger{display:none;background:var(--surface);color:var(--text);font-size:18px;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);align-items:center;justify-content:center;transition:.2s;}
+.hamburger:hover{border-color:var(--water);}
+.mobile-menu{
+    display:none;flex-direction:column;
+    max-height:0;overflow:hidden;
+    background:var(--elevated);border-bottom:1px solid var(--border);
+    transition:max-height .35s ease;
+}
+.mobile-menu.open{max-height:400px;}
+.mobile-menu a{
+    text-decoration:none;color:var(--text-dim);font-weight:600;font-size:15px;
+    padding:16px 8%;border-bottom:1px solid var(--border);transition:.2s;
+}
+.mobile-menu a:hover,.mobile-menu a:active{background:var(--surface);color:var(--text);}
+
+/* ============ HERO ============ */
+.hero{
+    width:88%;max-width:1240px;margin:50px auto 30px;
+    display:grid;grid-template-columns:1.1fr .9fr;
+    gap:50px;align-items:center;
+    padding:20px 0;
+}
+.hero h1{
+    font-size:56px;line-height:1.05;margin-bottom:20px;
+}
+.hero h1 .accent{
+    color:var(--dragon);
+}
+.hero p{color:var(--text-dim);font-size:17px;line-height:1.7;margin-bottom:30px;max-width:480px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{
+    background:var(--gold);color:#fff;font-weight:800;font-size:14px;
+    padding:15px 26px;border-radius:12px;transition:.25s;
+    box-shadow:0 10px 25px rgba(232,169,33,.28);
+}
+.btn-primary:hover{transform:translateY(-3px);opacity:.9;}
+.btn-ghost{
+    background:#fff;border:1px solid var(--border);color:var(--text);
+    font-weight:700;font-size:14px;padding:15px 26px;border-radius:12px;transition:.25s;
+}
+.btn-ghost:hover{border-color:var(--water);color:var(--water);}
+
+.hero-stats{display:flex;gap:30px;margin-top:36px;}
+.hero-stats .num{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--dragon);}
+.hero-stats .lab{font-size:12px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;}
+
+.hero-card-stage{display:flex;justify-content:center;}
+.hero-card{
+    width:290px;aspect-ratio:5/7;
+    border-radius:20px;
+    position:relative;
+    background:#1a1030;
+    border:2px solid var(--dragon);
+    box-shadow:var(--shadow-soft);
+    padding:16px;
+    overflow:hidden;
+    color:#fff;
+}
+.hero-card .rarity-tag{
+    position:relative;z-index:2;
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+    letter-spacing:1.5px;background:var(--dragon);color:white;padding:4px 10px;border-radius:999px;
+}
+.hero-card .art{
+    position:relative;z-index:2;
+    height:150px;display:flex;align-items:center;justify-content:center;
+    font-size:80px;margin:14px 0;
+}
+.hero-card .art img{width:100%;height:100%;object-fit:contain;border-radius:10px;}
+.hero-card h3{position:relative;z-index:2;font-size:20px;margin-bottom:6px;}
+.hero-card p{position:relative;z-index:2;font-size:12px;color:#c7c9dd;line-height:1.5;}
+.hero-card .stat-row{
+    position:relative;z-index:2;
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:14px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.2);
+}
+.hero-card .price{font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:700;}
+
+/* ============ SECTION HEADERS ============ */
+section{width:88%;max-width:1240px;margin:90px auto;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+.section-head h2{font-size:34px;}
+.section-head p{color:var(--text-dim);max-width:440px;font-size:15px;}
+
+/* ============ FILTERS ============ */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px;}
+.filter-btn{
+    background:#fff;border:1px solid var(--border);color:var(--text-dim);
+    font-size:13px;font-weight:700;padding:10px 18px;border-radius:999px;transition:.2s;
+    display:flex;align-items:center;gap:6px;
+}
+.filter-btn:hover{color:var(--text);border-color:var(--text-faint);}
+.filter-btn.active{background:var(--text);color:#fff;border-color:var(--text);}
+
+/* ============ CARD GRID ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+.card{
+    background:var(--elevated);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:18px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    box-shadow:var(--shadow-card);
+}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-soft);}
+.card.rarity-common{border-color:var(--border);}
+.card.rarity-rare{border-color:var(--gold);}
+.card.rarity-holo{border-color:var(--water);}
+.card.rarity-ultra{border-color:var(--dragon);box-shadow:0 0 0 1px var(--dragon) inset, var(--shadow-card);}
+
+.card-badge{
+    position:absolute;top:14px;right:14px;z-index:2;
+    font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:1px;
+    padding:4px 8px;border-radius:999px;text-transform:uppercase;
+}
+.badge-common{background:var(--surface-2);color:var(--text-dim);}
+.badge-rare{background:var(--gold);color:#fff;}
+.badge-holo{background:var(--water);color:#fff;}
+.badge-ultra{background:var(--dragon);color:white;}
+
+.type-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:10px;
+}
+.type-dot{width:8px;height:8px;border-radius:50%;}
+.dot-fire{background:var(--fire);} .dot-water{background:var(--water);}
+.dot-grass{background:var(--grass);} .dot-electric{background:var(--electric);}
+.dot-psychic{background:var(--psychic);} .dot-dragon{background:var(--dragon);}
+.dot-dark{background:var(--dark);} .dot-fairy{background:var(--fairy);} .dot-steel{background:var(--steel);}
+.dot-ice{background:var(--ice);} .dot-ground{background:var(--ground);}
+
+.card-art{
+    height:130px;display:flex;align-items:center;justify-content:center;
+    font-size:52px;border-radius:12px;margin-bottom:14px;
+    background:var(--surface);
+    overflow:hidden;
+}
+.card-art img{width:100%;height:100%;object-fit:contain;border-radius:10px;}
+.card h3{font-size:17px;margin-bottom:6px;}
+.card .flavor{font-size:12.5px;color:var(--text-dim);line-height:1.5;min-height:38px;margin-bottom:14px;}
+.card .card-footer{display:flex;justify-content:space-between;align-items:center;}
+.card .price{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);font-size:15px;}
+.add-btn{
+    background:var(--surface);color:var(--text);font-size:12px;font-weight:700;
+    padding:9px 14px;border-radius:9px;transition:.2s;border:1px solid var(--border);
+}
+.add-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+/* ============ SPOTLIGHT ============ */
+.spotlight{
+    background:#171233;
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:56px;
+    display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;
+    position:relative;overflow:hidden;
+    color:#fff;
+}
+.spotlight-card{
+    position:relative;z-index:2;
+    aspect-ratio:5/7;max-width:280px;margin:0 auto;
+    border-radius:18px;border:2px solid var(--dragon);
+    background:#1e1638;
+    padding:20px;box-shadow:0 25px 60px rgba(0,0,0,.4);
+}
+.spotlight-card .art{font-size:90px;text-align:center;margin:16px 0;height:180px;display:flex;align-items:center;justify-content:center;}
+.spotlight-card .art img{width:100%;height:100%;object-fit:contain;border-radius:10px;}
+.spotlight-text{position:relative;z-index:2;}
+.spotlight-text h2{font-size:38px;margin-bottom:16px;}
+.spotlight-text p{color:#c7c9dd;line-height:1.8;margin-bottom:26px;font-size:15px;}
+.spotlight-meta{display:flex;gap:26px;margin-bottom:26px;flex-wrap:wrap;}
+.spotlight-meta .num{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--gold);font-weight:700;}
+.spotlight-meta .lab{font-size:11px;color:#9295b5;text-transform:uppercase;letter-spacing:1px;}
+
+/* ============ REVIEWS ============ */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+.review-card{
+    background:var(--elevated);border:1px solid var(--border);border-radius:var(--radius-md);
+    padding:26px;transition:.3s;box-shadow:var(--shadow-card);
+}
+.review-card:hover{transform:translateY(-6px);border-color:var(--water);box-shadow:var(--shadow-soft);}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:12px;font-size:14px;}
+.review-card p{color:var(--text-dim);font-size:14px;line-height:1.7;margin-bottom:18px;}
+.reviewer{display:flex;align-items:center;gap:10px;}
+.reviewer .avatar{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;
+}
+.reviewer .name{font-weight:700;font-size:13px;}
+.reviewer .tag{font-size:11px;color:var(--text-faint);}
+
+/* ============ TEAM / CONTACT ============ */
+.team-banner{
+    background:#0b0d17;
+    border-radius:var(--radius-lg);padding:50px;text-align:center;margin-bottom:26px;
+    border:1px solid var(--border);color:#fff;
+}
+.team-banner h2{font-size:32px;margin-bottom:30px;}
+.team-members{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;}
+.member{width:230px;background:#1c2038;border:1px solid #2c3253;border-radius:var(--radius-md);overflow:hidden;text-align:center;transition:.3s;}
+.member:hover{transform:translateY(-8px);border-color:var(--water);}
+.member img{width:100%;height:220px;object-fit:cover;}
+.member h3{font-size:15px;margin:16px 0 4px;font-family:'Inter',sans-serif;font-weight:800;color:#fff;}
+.member p{font-size:12px;color:#9295b5;padding-bottom:18px;}
+.logo-member{display:flex;align-items:center;justify-content:center;background:transparent;border:none;}
+.logo-member .mark-big{
+    width:150px;height:150px;border-radius:26px;
+    
+    display:flex;align-items:center;justify-content:center;font-size:60px;
+    color:#fff;
+}
+
+.contact-box{
+    background:var(--elevated);border:1px solid var(--border);
+    border-radius:var(--radius-lg);padding:50px;text-align:center;box-shadow:var(--shadow-card);
+}
+.contact-box h2{font-size:32px;margin-bottom:14px;}
+.contact-box>p{color:var(--text-dim);margin-bottom:36px;font-size:15px;}
+.contact-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;}
+.contact-item{
+    background:#15161f;border:1px solid #15161f;color:white;
+    padding:30px;border-radius:16px;transition:.3s;
+}
+.contact-item:hover{transform:translateY(-8px);border-color:var(--water);}
+.contact-item h3{color:var(--water);margin-bottom:10px;font-size:16px;}
+.contact-item a{color:white;text-decoration:none;font-size:15px;}
+.contact-item a:hover{color:var(--water);}
+
+/* ============ FOOTER ============ */
+footer{
+    background:#0b0d17;color:white;text-align:center;padding:60px 20px 40px;margin-top:100px;
+}
+footer .logo{justify-content:center;margin-bottom:10px;color:#fff;}
+footer p{color:#8d90ab;font-size:13px;margin-top:8px;}
+.top-btn{
+    position:fixed;bottom:30px;right:30px;z-index:900;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--gold);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;
+    text-decoration:none;box-shadow:0 10px 25px rgba(30,20,60,.25);transition:.25s;
+}
+.top-btn:hover{transform:translateY(-5px);}
+
+/* ============ CART DRAWER ============ */
+.overlay{
+    position:fixed;inset:0;background:rgba(20,20,35,.5);
+    opacity:0;pointer-events:none;transition:.3s;z-index:1998;
+}
+.overlay.show{opacity:1;pointer-events:auto;}
+.drawer{
+    position:fixed;top:0;right:-420px;width:400px;max-width:90vw;height:100%;
+    background:var(--elevated);border-left:1px solid var(--border);
+    z-index:1999;transition:right .35s ease;display:flex;flex-direction:column;
+    box-shadow:-10px 0 40px rgba(30,20,60,.12);
+}
+.drawer.open{right:0;}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--border);}
+.drawer-head h3{font-size:18px;}
+.icon-btn{background:var(--surface);color:var(--text);width:34px;height:34px;border-radius:9px;font-size:16px;}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 24px;}
+.cart-row{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);}
+.cart-row .art{width:52px;height:52px;border-radius:10px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden;}
+.cart-row .art img{width:100%;height:100%;object-fit:contain;}
+.cart-row .info{flex:1;}
+.cart-row .info h4{font-size:14px;margin-bottom:4px;}
+.cart-row .info .meta{font-size:12px;color:var(--text-faint);}
+.qty-controls{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.qty-controls button{background:var(--surface-2);width:22px;height:22px;border-radius:6px;color:var(--text);font-size:13px;}
+.qty-controls span{font-family:'JetBrains Mono',monospace;font-size:13px;min-width:16px;text-align:center;}
+.remove-btn{color:var(--text-faint);font-size:12px;text-decoration:underline;background:none;margin-top:6px;}
+.remove-btn:hover{color:var(--fire);}
+.empty-cart{text-align:center;color:var(--text-faint);padding:60px 10px;font-size:14px;}
+.empty-cart .big{font-size:44px;margin-bottom:16px;}
+.drawer-foot{padding:22px 24px;border-top:1px solid var(--border);}
+.drawer-foot .row{display:flex;justify-content:space-between;margin-bottom:16px;font-size:15px;}
+.drawer-foot .row .total{font-family:'JetBrains Mono',monospace;color:var(--text);font-weight:700;font-size:19px;}
+.checkout-btn{width:100%;background:var(--gold);color:#fff;font-weight:800;padding:16px;border-radius:12px;font-size:14px;}
+.checkout-btn:hover{opacity:.9;}
+
+/* ============ LOGIN MODAL ============ */
+.modal{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-45%);
+    width:380px;max-width:90vw;background:var(--elevated);border:1px solid var(--border);
+    border-radius:20px;padding:36px;z-index:2001;
+    opacity:0;pointer-events:none;transition:.3s;box-shadow:0 30px 70px rgba(30,20,60,.25);
+}
+.modal.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);}
+.modal-mark{
+    width:52px;height:52px;border-radius:14px;margin:0 auto 18px;
+    background:var(--dragon);
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    color:#fff;
+}
+.modal h2{text-align:center;font-size:22px;margin-bottom:6px;}
+.modal .sub{text-align:center;color:var(--text-dim);font-size:13px;margin-bottom:26px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;color:var(--text-faint);margin-bottom:7px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.field input{
+    width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);
+    padding:13px 14px;border-radius:10px;font-size:14px;font-family:'Inter',sans-serif;
+}
+.field input:focus{outline:none;border-color:var(--water);}
+.modal-submit{
+    width:100%;background:var(--gold);color:#fff;font-weight:800;padding:14px;border-radius:12px;
+    margin-top:8px;font-size:14px;
+}
+.modal-close{position:absolute;top:18px;right:18px;background:none;color:var(--text-faint);font-size:20px;}
+.modal-close:hover{color:var(--text);}
+.modal-note{text-align:center;font-size:11px;color:var(--text-faint);margin-top:16px;}
+
+/* ============ PROFILE MODAL ============ */
+.profile-modal{width:480px;text-align:left;max-height:82vh;overflow-y:auto;}
+.profile-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.profile-avatar{
+    width:56px;height:56px;border-radius:50%;flex-shrink:0;
+    background:var(--dragon);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;
+}
+.profile-header h2{font-family:'Inter',sans-serif;font-size:20px;font-weight:800;margin-bottom:4px;}
+.profile-header .sub{font-size:12px;color:var(--text-faint);margin:0;}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.profile-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 8px;text-align:center;}
+.profile-stat .num{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:17px;color:var(--dragon);}
+.profile-stat .lab{font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.5px;margin-top:4px;}
+.profile-subhead{font-size:13px;font-weight:800;margin:0 0 12px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);}
+.profile-binder{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px;margin-bottom:28px;}
+.binder-slot{
+    aspect-ratio:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:20px;position:relative;overflow:hidden;
+}
+.binder-slot img{width:100%;height:100%;object-fit:contain;}
+.binder-slot .qty{position:absolute;bottom:2px;right:4px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--text-faint);z-index:2;background:rgba(255,255,255,0.8);padding:0 2px;border-radius:3px;}
+.binder-empty,.orders-empty{
+    grid-column:1/-1;text-align:center;color:var(--text-faint);font-size:13px;padding:20px;
+    background:var(--surface);border-radius:12px;border:1px dashed var(--border);
+}
+.profile-orders{display:flex;flex-direction:column;gap:10px;margin-bottom:8px;}
+.order-row{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.order-row .order-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;}
+.order-row .order-items{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.profile-logout{width:100%;background:var(--surface-2);color:var(--text);font-weight:700;padding:13px;border-radius:12px;margin-top:22px;font-size:13px;}
+.profile-logout:hover{background:var(--fire);color:#fff;}
+
+/* ============ TOAST ============ */
+.toast{
+    position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#15161f;border:1px solid var(--water);color:#fff;
+    padding:14px 22px;border-radius:12px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;z-index:3000;
+    display:flex;align-items:center;gap:10px;box-shadow:0 15px 35px rgba(30,20,60,.3);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+    .menu{display:none;}
+    .hamburger{display:flex;}
+    .hero{grid-template-columns:1fr;text-align:center;}
+    .hero p{margin:0 auto 30px;}
+    .hero-stats{justify-content:center;}
+    .hero-card-stage{margin-top:20px;}
+    .hero-ctas{justify-content:center;}
+    .spotlight{grid-template-columns:1fr;padding:32px;text-align:center;}
+    .spotlight-meta{justify-content:center;}
+    .navbar{padding:14px 5%;}
+    .mobile-menu{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="logo"></span>ZEALLA<span>VAULT</span></a>
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#featured">Spotlight</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart(true)" aria-label="Open cart">
+            🛒<span class="cart-count" id="cartCount">0</span>
+        </button>
+        <div id="authArea">
+            <button class="login-btn" onclick="openLogin()">Log In</button>
+        </div>
+        <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
+    </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMobileMenu()">Home</a>
+    <a href="#shop" onclick="closeMobileMenu()">Shop</a>
+    <a href="#featured" onclick="closeMobileMenu()">Spotlight</a>
+    <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<section id="home" class="hero" style="margin-top:60px;">
+    <div>
+        <div class="eyebrow">New drops every friday</div>
+        <h1>Open the <span class="accent">Vault.</span><br>Pull something legendary.</h1>
+        <p>Hand-graded trading cards across nine elements — from starter commons to ultra-rare holos. Build your binder, one pack at a time.</p>
+        <div class="hero-ctas">
+            <a href="#shop" class="btn-primary">Browse the Vault →</a>
+            <a href="#featured" class="btn-ghost">See this week's pull</a>
+        </div>
+        <div class="hero-stats">
+            <div><div class="num">12.4K</div><div class="lab">Cards graded</div></div>
+            <div><div class="num">98%</div><div class="lab">Trade satisfaction</div></div>
+            <div><div class="num">11</div><div class="lab">Elemental types</div></div>
+        </div>
+    </div>
+    <div class="hero-card-stage">
+        <div class="hero-card">
+            <span class="rarity-tag">ULTRA RARE</span>
+            <div class="art"><img src="pic/Rayquaza.jpg" alt=""></div>
+            <h3>Rayquaza</h3>
+            <p>Ancient, immense, and nearly impossible to pull.</p>
+            <div class="stat-row">
+                <span class="mono price">$2,500</span>
+                <span class="mono" style="color:#9295b5;font-size:11px;">#001/039</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="shop">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">The binder</div>
+            <h2>Shop the Collection</h2>
+        </div>
+        <p>Filter by element to find the card your deck's missing.</p>
+    </div>
+
+    <div class="filters" id="filters">
+        <button class="filter-btn active" data-type="all">✨ All</button>
+        <button class="filter-btn" data-type="fire">🔥 Fire</button>
+        <button class="filter-btn" data-type="water">💧 Water</button>
+        <button class="filter-btn" data-type="grass">🌿 Grass</button>
+        <button class="filter-btn" data-type="electric">⚡ Electric</button>
+        <button class="filter-btn" data-type="psychic">🔮 Psychic</button>
+        <button class="filter-btn" data-type="dragon">🐉 Dragon</button>
+        <button class="filter-btn" data-type="dark">🌑 Dark</button>
+        <button class="filter-btn" data-type="fairy">🧚 Fairy</button>
+        <button class="filter-btn" data-type="steel">⚙️ Steel</button>
+        <button class="filter-btn" data-type="ice">❄️ Ice</button>
+        <button class="filter-btn" data-type="ground">🏜️ Ground</button>
+    </div>
+
+    <div class="grid" id="cardGrid"></div>
+</section>
+
+<section id="featured">
+    <div class="spotlight">
+        <div class="spotlight-card">
+            <span class="rarity-tag" style="background:var(--dragon);color:white;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;">ULTRA RARE · #001</span>
+            <div class="art"><img src="pic/Rayquaza.jpg" alt=""></div>
+            <h3 style="text-align:center;font-size:20px;color:#fff;">Rayquaza</h3>
+        </div>
+        <div class="spotlight-text">
+            <div class="eyebrow">This week's headline pull</div>
+            <h2>Rayquaza, the Sky High</h2>
+            <p>Only ten Rayquaza cards were ever printed in this foil run. Its emerald scales shift color under light, and collectors say the holo pattern never repeats the same way twice. If your binder has an empty dragon-type slot, this is the one to chase.</p>
+            <div class="spotlight-meta">
+                <div><div class="num">39</div><div class="lab">Ever printed</div></div>
+                <div><div class="num">PSA 10</div><div class="lab">Grade</div></div>
+                <div><div class="num">$2,500</div><div class="lab">Current price</div></div>
+            </div>
+            <button class="btn-primary" onclick="addToCart(10)">Add Rayquaza to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section id="reviews">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">Trusted by collectors</div>
+            <h2>What the Vault's Traders Say</h2>
+        </div>
+    </div>
+    <div class="review-grid">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Pulled Raikou out of my ass today and it's flawless, corners sharp, holo pattern is incredible in person cuz of my shit."</p>
+            <div class="reviewer">
+                <div class="avatar" style="background:var(--fire); color:#fff;">D</div>
+                <div><div class="name">D. Powel</div><div class="tag">Verified buyer</div></div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"I saw a guy pulling a card from his ass today 10/10 would recommend."</p>
+            <div class="reviewer">
+                <div class="avatar" style="background:var(--water); color:#fff;">O</div>
+                <div><div class="name">O. Veasna</div><div class="tag">Verified buyer</div></div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <p>"Alakazam's price is fair for a rare, and the description matched the actual card condition exactly. Will order again."</p>
+            <div class="reviewer">
+                <div class="avatar" style="background:var(--psychic); color:#fff;">P</div>
+                <div><div class="name">P. Both</div><div class="tag">Verified buyer</div></div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Been doing cocain for 8 years and ZeallaVault's shop now recommended me to do meth."</p>
+            <div class="reviewer">
+                <div class="avatar" style="background:var(--grass); color:#fff;">J</div>
+                <div><div class="name">J. Bart</div><div class="tag">Verified buyer</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="team-banner">
+        <h2>SETEC INSTITUTE</h2>
+        <div class="team-members">
+            <div class="member">
+                <img src="pf/teacher.jpg" alt="Teacher">
+                <h3>MR. RY VISAN</h3>
+                <p>Web Development Teacher</p>
+            </div>
+            <div class="member logo-member">
+                <div class="mark-big">
+                    <img src="pf/setec Logo.png" alt="Logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
+                </div>
+            </div>
+            <div class="member">
+                <img src="pf/me.jpg" alt="Student">
+                <h3>SAT KONGDANA</h3>
+                <p>GROUP: SX7</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-box">
+        <h2>Get In Touch</h2>
+        <p>You can contact us using phone number, Telegram, or email.</p>
+        <div class="contact-items">
+            <div class="contact-item">
+                <h3>Phone Number</h3>
+                <p><a href="tel:+85598494948">+855 98 4949 48</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>Telegram</h3>
+                <p><a href="https://t.me/KonGDaaN" target="_blank">@KonGDaaN</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p><a href="mailto:sathkongdana537@gmail.com">sathkongdana537@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <a href="#home" class="logo"><span class="mark"><img src="pf/no game png-01.png" alt=""></span>ZEALLA<span>VAULT</span></a>
+    <p>Collect the Legendary • Trade the Rare • 2026</p>
+</footer>
+
+<a href="#home" class="top-btn">↑</a>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false); closeLogin(); closeProfile();"></div>
+<div class="drawer" id="drawer">
+    <div class="drawer-head">
+        <h3>Your Vault Cart</h3>
+        <button class="icon-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+        <div class="row"><span>Subtotal</span><span class="total mono" id="cartTotal">$0.00</span></div>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+</div>
+
+<div class="modal" id="loginModal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <div class="modal-mark">🃏</div>
+    <h2>Enter the Vault</h2>
+    <p class="sub">Log in to check out and track your pulls.</p>
+    <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+            <label for="loginName">Trainer name</label>
+            <input type="text" id="loginName" placeholder="e.g. Kongdana" required>
+        </div>
+        <div class="field">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="modal-submit">Log In</button>
+    </form>
+    <p class="modal-note">Demo login — any name & password works.</p>
+</div>
+
+<div class="modal profile-modal" id="profileModal">
+    <button class="modal-close" onclick="closeProfile()">✕</button>
+    <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">?</div>
+        <div>
+            <h2 id="profileName">Trainer</h2>
+            <p class="sub" id="profileJoined">Member since —</p>
+        </div>
+    </div>
+    <div class="profile-stats" id="profileStats"></div>
+    <div class="profile-subhead">My Binder</div>
+    <div class="profile-binder" id="profileBinder"></div>
+    <div class="profile-subhead">Order History</div>
+    <div class="profile-orders" id="profileOrders"></div>
+    <button class="profile-logout" onclick="logout(); closeProfile();">Log Out</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CARDS = [
+    {id:1,  name:"Charizard",      type:"fire",     rarity:"rare",   icon:"🔥", img:"pic/Charizard.jpg", price:35.99,  desc:"A swift predator wreathed in living flame."},
+    {id:2,  name:"Arcanine",       type:"fire",     rarity:"common", icon:"🐕", img:"pic/arcanine.jpg", price:15.99,   desc:"Small but fierce, its claws smolder with heat."},
+    {id:3,  name:"Ninetales",      type:"fire",     rarity:"holo",   icon:"🦊", img:"pic/ninetales.jpg", price:54.99,  desc:"Charges leave scorched hoofprints in its wake."},
+
+    {id:4,  name:"Gyarados",       type:"water",    rarity:"holo",   icon:"🌊", img:"pic/gyarados.jpg", price:49.99,  desc:"Rides deep currents, scales shimmer like glass."},
+    {id:5,  name:"Squirtle",       type:"water",    rarity:"common", icon:"💧", img:"pic/squirtle.jpg", price:2.99,   desc:"A playful creature that loves shallow pools."},
+    {id:6,  name:"Lapras",         type:"water",    rarity:"rare",   icon:"🦕", img:"pic/lapras.jpg", price:22.99,  desc:"Breathes air cold enough to frost a pond's edge."},
+
+    {id:7,  name:"Venusaur",       type:"grass",    rarity:"rare",   icon:"🌿", img:"pic/venusaur.jpg", price:19.99,  desc:"Its plant bloom grows larger and more fragrant each season."},
+    {id:8,  name:"Bulbasaur",      type:"grass",    rarity:"common", icon:"🌱", img:"pic/bulbasaur.jpg", price:2.99,   desc:"Just beginning to bud — full of potential."},
+    {id:9,  name:"Turtwig",        type:"grass",    rarity:"common", icon:"🐢", img:"pic/turtwig.jpg", price:3.99,   desc:"Moves slowly; the bush on its head is centuries old."},
+
+    {id:10, name:"Rayquaza",       type:"dragon",   rarity:"ultra",  icon:"🐉", img:"pic/rayquaza.jpg", price:2500.00, desc:"Ancient, immense, and nearly impossible to pull."},
+    {id:11, name:"Dragonite",      type:"dragon",   rarity:"holo",   icon:"🐲", img:"pic/dragonite.jpg", price:119.99, desc:"Circles high above storms, waiting to strike."},
+    {id:12, name:"Dratini",        type:"dragon",   rarity:"common", icon:"🐍", img:"pic/dratini.jpg", price:6.99,   desc:"Still shedding its old skin in quiet waters."},
+
+    {id:13, name:"Raikou",         type:"electric", rarity:"ultra",  icon:"⚡", img:"pic/raikou.jpg", price:89.99,  desc:"A living storm cloud with a mane of raw current."},
+    {id:14, name:"Pikachu",        type:"electric", rarity:"common", icon:"🐭", img:"pic/pikachu.jpg", price:2.99,   desc:"Tiny cheeks crackle when it gets excited."},
+    {id:15, name:"Luxray",         type:"electric", rarity:"rare",   icon:"🦁", img:"pic/luxray.jpg", price:27.99,  desc:"Its eyes spark faintly during a lightning storm."},
+
+    {id:16, name:"Alakazam",       type:"psychic",  rarity:"rare",   icon:"🥄", img:"pic/alakazam.jpg", price:34.99,  desc:"Sees three moves ahead — and yours too."},
+    {id:17, name:"Espeon",         type:"psychic",  rarity:"holo",   icon:"🐱", img:"pic/espeon.jpg", price:44.99,  desc:"Its psychic stare lingers in your memory long after."},
+    {id:18, name:"Ralts",          type:"psychic",  rarity:"common", icon:"✨", img:"pic/ralts.jpg", price:4.99,   desc:"Hums a faint tune only it can hear."},
+
+    {id:19, name:"Umbreon",        type:"dark",     rarity:"rare",   icon:"🌙", img:"pic/umbreon.jpg", price:29.99,  desc:"Moves without a sound; even shadows lose track of it."},
+    {id:20, name:"Murkrow",        type:"dark",     rarity:"common", icon:"🐦‍⬛", img:"pic/murkrow.jpg", price:3.99,   desc:"Prefers to work alone, after the sun goes down."},
+
+    {id:21, name:"Sylveon",        type:"fairy",    rarity:"holo",   icon:"🎀", img:"pic/sylveon.jpg", price:39.99,  desc:"Leaves a faint glitter trail wherever it drifts."},
+    {id:22, name:"Clefairy",       type:"fairy",    rarity:"common", icon:"⭐", img:"pic/clefairy.jpg", price:2.99,   desc:"Its footsteps make the faintest chime."},
+
+    {id:23, name:"Aggron",         type:"steel",    rarity:"rare",   icon:"🛡️", img:"pic/aggron.jpg", price:32.99,  desc:"Forged, not born — nothing dents this armor twice."},
+    {id:24, name:"Klink",          type:"steel",    rarity:"common", icon:"⚙️", img:"pic/klink.jpg", price:3.99,   desc:"Small clockwork gears never seem to run down."},
+    {id:25, name:"Skarmory",       type:"steel",    rarity:"holo",   icon:"🦅", img:"pic/skarmory.jpg", price:58.99,  desc:"Feathers forged, not grown, yet somehow it still flies."},
+
+    {id:26, name:"Moltres",        type:"fire",     rarity:"ultra",  icon:"🔥", img:"pic/moltres.jpg", price:129.99, desc:"Its wings glow white-hot before it takes flight."},
+    {id:27, name:"Magikarp",       type:"water",    rarity:"common", icon:"🐟", img:"pic/magikarp.jpg", price:3.49,   desc:"Splashes around, waiting for its true power to awaken."},
+    {id:28, name:"Roserade",       type:"grass",    rarity:"holo",   icon:"🌹", img:"pic/roserade.jpg", price:47.99,  desc:"Strikes fast, wrapped in sweet-scented vines."},
+    {id:29, name:"Electivire",     type:"electric", rarity:"holo",   icon:"⚡", img:"pic/electivire.jpg", price:64.99,  desc:"Punches hard enough to short out nearby wiring."},
+    {id:30, name:"Mew",            type:"psychic",  rarity:"ultra",  icon:"🔮", img:"pic/mew.jpg", price:109.99, desc:"Can vanish mid-step and reappear yards away."},
+    {id:31, name:"Salamence",      type:"dragon",   rarity:"rare",   icon:"🐉", img:"pic/salamence.jpg", price:69.99,  desc:"Breathes embers hot enough to fuse sand into glass."},
+    {id:32, name:"Darkrai",        type:"dark",     rarity:"holo",   icon:"🌑", img:"pic/darkrai.jpg", price:52.99,  desc:"Nests in places light forgets to reach."},
+    {id:33, name:"Togekiss",       type:"fairy",    rarity:"rare",   icon:"🕊️", img:"pic/togekiss.jpg", price:28.99,  desc:"A symbol of blessings said to bring grace to the pure."},
+
+    {id:34, name:"Articuno",       type:"ice",      rarity:"holo",   icon:"❄️", img:"pic/articuno.jpg", price:59.99,  desc:"Its wingbeats leave a thin layer of frost in the air."},
+    {id:35, name:"Cubchoo",        type:"ice",      rarity:"common", icon:"🐻‍❄️", img:"pic/cubchoo.jpg", price:3.99,  desc:"Loves napping in snowbanks even in warm weather."},
+    {id:36, name:"Mamoswine",      type:"ice",      rarity:"rare",   icon:"🐘", img:"pic/mamoswine.jpg", price:120.99,  desc:"Charges with tusks of ice sharp enough to crack stone."},
+
+    {id:37, name:"Sandslash",      type:"ground",   rarity:"rare",   icon:"🏜️", img:"pic/sandslash.jpg", price:35.99,  desc:"Tunnels faster than most things can dig."},
+    {id:38, name:"Trapinch",       type:"ground",   rarity:"common", icon:"🐛", img:"pic/trapinch.jpg", price:320.49,   desc:"Blends perfectly into dry, cracked earth."},
+    {id:39, name:"Groudon",        type:"ground",   rarity:"ultra",  icon:"🌋", img:"pic/groudon.jpg", price:35.99,  desc:"Its stampede can reshape a continent wall."}
+];
+
+const RARITY_LABEL = {common:"Common", rare:"Rare", holo:"Holo Rare", ultra:"Ultra Rare"};
+
+let cart = [];
+let currentUser = null;
+let activeFilter = "all";
+
+function renderGrid(){
+    const grid = document.getElementById('cardGrid');
+    const list = CARDS.filter(c => activeFilter === "all" || c.type === activeFilter);
+    grid.innerHTML = list.map(c => `
+        <div class="card rarity-${c.rarity}">
+            <span class="card-badge badge-${c.rarity}">${RARITY_LABEL[c.rarity]}</span>
+            <div class="type-chip"><span class="type-dot dot-${c.type}"></span>${c.type}</div>
+            <div class="card-art">${c.img ? `<img src="${c.img}" alt="${c.name}">` : c.icon}</div>
+            <h3>${c.name}</h3>
+            <p class="flavor">${c.desc}</p>
+            <div class="card-footer">
+                <span class="price mono">$${c.price.toFixed(2)}</span>
+                <button class="add-btn" onclick="addToCart(${c.id})">+ Add to Cart</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+document.getElementById('filters').addEventListener('click', (e)=>{
+    const btn = e.target.closest('.filter-btn');
+    if(!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.type;
+    renderGrid();
+});
+
+function addToCart(id){
+    const card = CARDS.find(c=>c.id===id);
+    const existing = cart.find(i=>i.id===id);
+    if(existing){ existing.qty++; } else { cart.push({...card, qty:1}); }
+    renderCart();
+    showToast(`Added ${card.name} to your cart`);
+}
+
+function changeQty(id, delta){
+    const item = cart.find(i=>i.id===id);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty <= 0){ cart = cart.filter(i=>i.id!==id); }
+    renderCart();
+}
+
+function removeItem(id){
+    cart = cart.filter(i=>i.id!==id);
+    renderCart();
+}
+
+function renderCart(){
+    const body = document.getElementById('drawerBody');
+    const count = cart.reduce((s,i)=>s+i.qty,0);
+    document.getElementById('cartCount').textContent = count;
+
+    if(cart.length === 0){
+        body.innerHTML = `<div class="empty-cart"><div class="big">🗃️</div>Your cart is empty.<br>Go pull something rare.</div>`;
+    } else {
+        body.innerHTML = cart.map(i => `
+            <div class="cart-row">
+                <div class="art">${i.img ? `<img src="${i.img}" alt="${i.name}">` : i.icon}</div>
+                <div class="info">
+                    <h4>${i.name}</h4>
+                    <div class="meta mono">$${i.price.toFixed(2)} each</div>
+                    <div class="qty-controls">
+                        <button onclick="changeQty(${i.id},-1)">−</button>
+                        <span>${i.qty}</span>
+                        <button onclick="changeQty(${i.id},1)">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${i.id})">Remove</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+}
+
+function toggleCart(open){
+    document.getElementById('drawer').classList.toggle('open', open);
+    document.getElementById('overlay').classList.toggle('show', open || document.getElementById('loginModal').classList.contains('show'));
+}
+
+async function checkout(){
+    if(cart.length === 0){ showToast("Your cart is empty"); return; }
+    if(!currentUser){
+        toggleCart(false);
+        openLogin();
+        showToast("Log in to finish checkout");
+        return;
+    }
+    const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const order = {
+        date: new Date().toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'}),
+        items: cart.map(i=>({id:i.id, name:i.name, icon:i.icon, img:i.img, qty:i.qty, price:i.price})),
+        total
+    };
+    try{
+        let orders = [];
+        try{
+            const existing = await window.storage.get('cardvault_orders', false);
+            orders = existing ? JSON.parse(existing.value) : [];
+        }catch(err){ orders = []; }
+        orders.push(order);
+        await window.storage.set('cardvault_orders', JSON.stringify(orders), false);
+    }catch(err){
+        console.error('Could not save order history', err);
+    }
+    showToast(`Order placed! Thanks, ${currentUser} 🎉`);
+    cart = [];
+    renderCart();
+    toggleCart(false);
+}
+
+function openLogin(){
+    document.getElementById('loginModal').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+}
+function closeLogin(){
+    document.getElementById('loginModal').classList.remove('show');
+    if(!document.getElementById('drawer').classList.contains('open')){
+        document.getElementById('overlay').classList.remove('show');
+    }
+}
+async function handleLogin(e){
+    e.preventDefault();
+    const name = document.getElementById('loginName').value.trim();
+    if(!name) return;
+    currentUser = name;
+    updateAuthArea();
+    closeLogin();
+    document.getElementById('loginForm').reset();
+    showToast(`Welcome back, ${name}!`);
+    try{
+        await window.storage.set('cardvault_user', name, false);
+        let existingJoin = null;
+        try{
+            existingJoin = await window.storage.get('cardvault_joined', false);
+        }catch(err){ existingJoin = null; }
+        if(!existingJoin){
+            const today = new Date().toLocaleDateString('en-US',{month:'short', day:'numeric', year:'numeric'});
+            await window.storage.set('cardvault_joined', today, false);
+        }
+    }catch(err){
+        console.error('Could not save login', err);
+    }
+}
+async function logout(){
+    showToast(`Logged out. See you soon!`);
+    currentUser = null;
+    updateAuthArea();
+    try{
+        await window.storage.delete('cardvault_user', false);
+    }catch(err){
+        console.error('Could not clear saved login', err);
+    }
+}
+async function restoreSession(){
+    try{
+        const result = await window.storage.get('cardvault_user', false);
+        if(result && result.value){
+            currentUser = result.value;
+            updateAuthArea();
+            showToast(`Welcome back, ${currentUser}!`);
+        }
+    }catch(err){}
+}
+
+async function openProfile(){
+    if(!currentUser) return;
+    document.getElementById('profileModal').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+    document.getElementById('profileName').textContent = currentUser;
+    document.getElementById('profileAvatar').textContent = currentUser.charAt(0).toUpperCase();
+    document.getElementById('profileJoined').textContent = 'Loading…';
+    document.getElementById('profileStats').innerHTML = '';
+    document.getElementById('profileBinder').innerHTML = '';
+    document.getElementById('profileOrders').innerHTML = '';
+
+    let joined = null;
+    try{
+        const joinedRes = await window.storage.get('cardvault_joined', false);
+        joined = joinedRes ? joinedRes.value : null;
+    }catch(err){ joined = null; }
+    document.getElementById('profileJoined').textContent = joined ? `Member since ${joined}` : 'Member since today';
+
+    let orders = [];
+    try{
+        const ordersRes = await window.storage.get('cardvault_orders', false);
+        orders = ordersRes ? JSON.parse(ordersRes.value) : [];
+    }catch(err){ orders = []; }
+
+    const totalSpent = orders.reduce((s,o)=>s+o.total,0);
+    const binderMap = {};
+    orders.forEach(o=>o.items.forEach(i=>{
+        if(binderMap[i.id]){ binderMap[i.id].qty += i.qty; }
+        else { binderMap[i.id] = {...i}; }
+    }));
+    const binderList = Object.values(binderMap);
+
+    document.getElementById('profileStats').innerHTML = `
+        <div class="profile-stat"><div class="num">${binderList.length}</div><div class="lab">Unique Cards</div></div>
+        <div class="profile-stat"><div class="num">${orders.length}</div><div class="lab">Orders</div></div>
+        <div class="profile-stat"><div class="num mono">$${totalSpent.toFixed(2)}</div><div class="lab">Total Spent</div></div>
+    `;
+
+    document.getElementById('profileBinder').innerHTML = binderList.length
+        ? binderList.map(i => `<div class="binder-slot" title="${i.name}">${i.img ? `<img src="${i.img}" alt="${i.name}">` : i.icon}<span class="qty">×${i.qty}</span></div>`).join('')
+        : `<div class="binder-empty">No cards yet — check out to start your binder.</div>`;
+
+    document.getElementById('profileOrders').innerHTML = orders.length
+        ? orders.slice().reverse().map(o => `
+            <div class="order-row">
+                <div class="order-top"><span>${o.date}</span><span class="mono">$${o.total.toFixed(2)}</span></div>
+                <div class="order-items">${o.items.map(i=>`${i.name} ×${i.qty}`).join(', ')}</div>
+            </div>`).join('')
+        : `<div class="orders-empty">No orders yet.</div>`;
+}
+function closeProfile(){
+    document.getElementById('profileModal').classList.remove('show');
+    if(!document.getElementById('drawer').classList.contains('open') && !document.getElementById('loginModal').classList.contains('show')){
+        document.getElementById('overlay').classList.remove('show');
+    }
+}
+function updateAuthArea(){
+    const area = document.getElementById('authArea');
+    if(currentUser){
+        const initial = currentUser.charAt(0).toUpperCase();
+        area.innerHTML = `
+            <div class="account-chip">
+                <button class="chip-profile-btn" onclick="openProfile()">
+                    <span class="avatar">${initial}</span>
+                    <span>${currentUser}</span>
+                </button>
+                <button class="logout-btn" onclick="logout()">Log Out</button>
+            </div>`;
+    } else {
+        area.innerHTML = `<button class="login-btn" onclick="openLogin()">Log In</button>`;
+    }
+}
+
+function toggleMobileMenu(){
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    const isOpen = menu.classList.toggle('open');
+    btn.textContent = isOpen ? '✕' : '☰';
+}
+function closeMobileMenu(){
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburgerBtn').textContent = '☰';
+}
+
+let toastTimer;
+function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+renderGrid();
+renderCart();
+restoreSession();
+</script>
+
+</body>
+</html>
